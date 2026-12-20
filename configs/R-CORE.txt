@@ -1,0 +1,49 @@
+enable
+configure terminal
+hostname R-CORE
+no ip domain-lookup
+service password-encryption
+enable secret Hie#En26
+username admin secret Hie#Ssh26
+banner motd #Authorized access only. Healthcare Information Exchange network.#
+ip domain-name healthexchange.com
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+line console 0
+password Hie#Con26
+login
+logging synchronous
+exit
+interface GigabitEthernet0/0
+description To R-HQ area 0
+ip address 10.39.1.66 255.255.255.252
+no shutdown
+exit
+interface GigabitEthernet0/1
+description To R-BRANCH area 1
+ip address 10.39.1.69 255.255.255.252
+no shutdown
+exit
+interface GigabitEthernet0/2
+description Backup to R-BRANCH
+ip ospf cost 100
+ip address 10.39.1.73 255.255.255.252
+no shutdown
+exit
+router ospf 1
+router-id 2.2.2.2
+network 10.39.1.64 0.0.0.3 area 0
+network 10.39.1.68 0.0.0.3 area 1
+network 10.39.1.72 0.0.0.3 area 1
+exit
+ip route 0.0.0.0 0.0.0.0 10.39.1.65
+access-list 10 permit 10.39.1.32 0.0.0.15
+access-list 10 deny any
+line vty 0 4
+password Hie#Vty26
+login local
+transport input ssh
+access-class 10 in
+exit
+end
+write memory

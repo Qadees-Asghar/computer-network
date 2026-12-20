@@ -1,0 +1,72 @@
+enable
+configure terminal
+hostname SW-BRANCH
+no ip domain-lookup
+service password-encryption
+enable secret Hie#En26
+username admin secret Hie#Ssh26
+banner motd #Authorized access only. Healthcare Information Exchange network.#
+ip domain-name healthexchange.com
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+line console 0
+password Hie#Con26
+login
+logging synchronous
+exit
+vlan 60
+name REGIONAL_BRANCH
+exit
+interface FastEthernet0/1
+description BRANCH-PC1
+switchport mode access
+switchport access vlan 60
+spanning-tree portfast
+switchport port-security
+switchport port-security maximum 1
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+no shutdown
+exit
+interface FastEthernet0/2
+description BRANCH-PC2
+switchport mode access
+switchport access vlan 60
+spanning-tree portfast
+switchport port-security
+switchport port-security maximum 1
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+no shutdown
+exit
+interface FastEthernet0/24
+description DHCP-SERVER
+switchport mode access
+switchport access vlan 60
+spanning-tree portfast
+no shutdown
+exit
+interface GigabitEthernet0/1
+description To R-BRANCH
+switchport mode access
+switchport access vlan 60
+no shutdown
+exit
+interface Vlan60
+description Management
+ip address 10.39.0.227 255.255.255.224
+no shutdown
+exit
+ip default-gateway 10.39.0.225
+line vty 0 4
+password Hie#Vty26
+login local
+transport input ssh
+exit
+line vty 5 15
+password Hie#Vty26
+login local
+transport input ssh
+exit
+end
+write memory

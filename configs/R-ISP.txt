@@ -1,0 +1,38 @@
+enable
+configure terminal
+hostname R-ISP
+no ip domain-lookup
+service password-encryption
+enable secret Hie#En26
+username admin secret Hie#Ssh26
+banner motd #Authorized access only. Healthcare Information Exchange network.#
+ip domain-name healthexchange.com
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+line console 0
+password Hie#Con26
+login
+logging synchronous
+exit
+interface GigabitEthernet0/0
+description eBGP link to R-HQ
+ip address 203.0.113.1 255.255.255.252
+no shutdown
+exit
+interface GigabitEthernet0/1
+description Internet web server LAN
+ip address 198.51.100.1 255.255.255.0
+no shutdown
+exit
+router bgp 100
+bgp router-id 9.9.9.9
+neighbor 203.0.113.2 remote-as 65039
+network 198.51.100.0 mask 255.255.255.0
+exit
+line vty 0 4
+password Hie#Vty26
+login local
+transport input ssh
+exit
+end
+write memory

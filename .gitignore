@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+
+# Made when the programs run
+build/
+file-transfer/server_files/
+file-transfer/downloads/
+file-transfer/transfers.csv
+
+# Large test files, created again with: python file-transfer/make_samples.py
+file-transfer/samples/
+
+# Local testing only (Windows Sandbox and a copy of Python)
+sandbox/
+
+# Early trials
+versions/open_before_v2.pkt
+tests/phase1_*
+tests/term_open.js
+tests/results-trial.md
+
+# Word and Packet Tracer temporary files
+~$*
+*.pkt~

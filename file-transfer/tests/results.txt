@@ -1,0 +1,21 @@
+test_01_small_file_1MB (__main__.AppTest.test_01_small_file_1MB) ... ok
+test_02_large_file_50MB (__main__.AppTest.test_02_large_file_50MB) ... ok
+test_03_empty_file (__main__.AppTest.test_03_empty_file) ... ok
+test_04_three_clients_at_the_same_time (__main__.AppTest.test_04_three_clients_at_the_same_time) ... ok
+test_05_client_disconnects_during_upload (__main__.AppTest.test_05_client_disconnects_during_upload) ... ok
+test_06_client_killed_while_connected (__main__.AppTest.test_06_client_killed_while_connected) ... ok
+test_07_server_is_off (__main__.AppTest.test_07_server_is_off) ... ok
+test_08_server_stops_then_client_reconnects (__main__.AppTest.test_08_server_stops_then_client_reconnects) ... ok
+test_09_wrong_input (__main__.AppTest.test_09_wrong_input) ... ok
+test_10_wrong_address (__main__.AppTest.test_10_wrong_address) ... ok
+test_11_same_name_is_not_overwritten (__main__.AppTest.test_11_same_name_is_not_overwritten) ... ok
+test_12_damaged_upload_is_rejected (__main__.AppTest.test_12_damaged_upload_is_rejected) ... ok
+test_13_damaged_download_is_rejected (__main__.AppTest.test_13_damaged_download_is_rejected) ... ok
+test_14_bad_messages_do_not_crash_the_server (__main__.AppTest.test_14_bad_messages_do_not_crash_the_server) ... ok
+test_15_second_server_on_the_same_port (__main__.AppTest.test_15_second_server_on_the_same_port) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 12.254s
+
+OK
+  ['Time 0.13 s, speed 3299.3 Mbit/s', 'Time 0.09 s, speed 4774.8 Mbit/s'] 

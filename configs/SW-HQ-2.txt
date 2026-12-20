@@ -1,0 +1,124 @@
+enable
+configure terminal
+hostname SW-HQ-2
+no ip domain-lookup
+service password-encryption
+enable secret Hie#En26
+username admin secret Hie#Ssh26
+banner motd #Authorized access only. Healthcare Information Exchange network.#
+ip domain-name healthexchange.com
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+line console 0
+password Hie#Con26
+login
+logging synchronous
+exit
+vlan 10
+name LABORATORY
+exit
+vlan 20
+name MEDICAL_RECORDS
+exit
+vlan 30
+name ADMINISTRATION
+exit
+vlan 40
+name IT_MANAGEMENT
+exit
+vlan 70
+name PHARMACY
+exit
+vlan 100
+name SERVERS
+exit
+interface FastEthernet0/1
+description ADMIN-PC1
+switchport mode access
+switchport access vlan 30
+spanning-tree portfast
+switchport port-security
+switchport port-security maximum 1
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+no shutdown
+exit
+interface FastEthernet0/2
+description ADMIN-PC2
+switchport mode access
+switchport access vlan 30
+spanning-tree portfast
+switchport port-security
+switchport port-security maximum 1
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+no shutdown
+exit
+interface FastEthernet0/3
+description IT-PC1
+switchport mode access
+switchport access vlan 40
+spanning-tree portfast
+switchport port-security
+switchport port-security maximum 1
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+no shutdown
+exit
+interface FastEthernet0/4
+description IT-PC2
+switchport mode access
+switchport access vlan 40
+spanning-tree portfast
+switchport port-security
+switchport port-security maximum 1
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+no shutdown
+exit
+interface FastEthernet0/5
+description PHARMACY-PC1
+switchport mode access
+switchport access vlan 70
+spanning-tree portfast
+switchport port-security
+switchport port-security maximum 1
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+no shutdown
+exit
+interface FastEthernet0/6
+description PHARMACY-PC2
+switchport mode access
+switchport access vlan 70
+spanning-tree portfast
+switchport port-security
+switchport port-security maximum 1
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+no shutdown
+exit
+interface GigabitEthernet0/2
+description Trunk to SW-HQ-1
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,70,100
+no shutdown
+exit
+interface Vlan40
+description Management
+ip address 10.39.1.35 255.255.255.240
+no shutdown
+exit
+ip default-gateway 10.39.1.33
+line vty 0 4
+password Hie#Vty26
+login local
+transport input ssh
+exit
+line vty 5 15
+password Hie#Vty26
+login local
+transport input ssh
+exit
+end
+write memory

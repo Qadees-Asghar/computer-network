@@ -1,0 +1,97 @@
+enable
+configure terminal
+hostname R-HQ
+no ip domain-lookup
+service password-encryption
+enable secret Hie#En26
+username admin secret Hie#Ssh26
+banner motd #Authorized access only. Healthcare Information Exchange network.#
+ip domain-name healthexchange.com
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+line console 0
+password Hie#Con26
+login
+logging synchronous
+exit
+interface GigabitEthernet0/0
+description Trunk to SW-HQ-1
+no shutdown
+exit
+interface GigabitEthernet0/0.10
+description LABORATORY gateway
+encapsulation dot1Q 10
+ip address 10.39.0.193 255.255.255.224
+exit
+interface GigabitEthernet0/0.20
+description MEDICAL_RECORDS gateway
+encapsulation dot1Q 20
+ip address 10.39.0.1 255.255.255.128
+exit
+interface GigabitEthernet0/0.30
+description ADMINISTRATION gateway
+encapsulation dot1Q 30
+ip address 10.39.1.1 255.255.255.224
+exit
+interface GigabitEthernet0/0.40
+description IT_MANAGEMENT gateway
+encapsulation dot1Q 40
+ip address 10.39.1.33 255.255.255.240
+exit
+interface GigabitEthernet0/0.70
+description PHARMACY gateway
+encapsulation dot1Q 70
+ip address 10.39.0.129 255.255.255.192
+exit
+interface GigabitEthernet0/0.100
+description SERVERS gateway
+encapsulation dot1Q 100
+ip address 10.39.1.49 255.255.255.240
+exit
+interface GigabitEthernet0/1
+description eBGP link to ISP
+ip address 203.0.113.2 255.255.255.252
+no shutdown
+exit
+interface GigabitEthernet0/2
+description To R-CORE area 0
+ip address 10.39.1.65 255.255.255.252
+no shutdown
+exit
+router ospf 1
+router-id 1.1.1.1
+network 10.39.0.192 0.0.0.31 area 0
+network 10.39.0.0 0.0.0.127 area 0
+network 10.39.1.0 0.0.0.31 area 0
+network 10.39.1.32 0.0.0.15 area 0
+network 10.39.0.128 0.0.0.63 area 0
+network 10.39.1.48 0.0.0.15 area 0
+network 10.39.1.64 0.0.0.3 area 0
+passive-interface GigabitEthernet0/0.10
+passive-interface GigabitEthernet0/0.20
+passive-interface GigabitEthernet0/0.30
+passive-interface GigabitEthernet0/0.40
+passive-interface GigabitEthernet0/0.70
+passive-interface GigabitEthernet0/0.100
+exit
+router bgp 65039
+bgp router-id 1.1.1.1
+neighbor 203.0.113.1 remote-as 100
+network 10.39.0.0 mask 255.255.255.128
+network 10.39.0.128 mask 255.255.255.192
+network 10.39.0.192 mask 255.255.255.224
+network 10.39.0.224 mask 255.255.255.224
+network 10.39.1.0 mask 255.255.255.224
+network 10.39.1.32 mask 255.255.255.240
+network 10.39.1.48 mask 255.255.255.240
+exit
+access-list 10 permit 10.39.1.32 0.0.0.15
+access-list 10 deny any
+line vty 0 4
+password Hie#Vty26
+login local
+transport input ssh
+access-class 10 in
+exit
+end
+write memory

@@ -1,0 +1,16 @@
+{
+  "x": 39,
+  "organisation": "Healthcare Information Exchange",
+  "domain": "healthexchange.com",
+  "growth_percent": 20,
+  "lans": [
+    {"key": "records", "name": "MEDICAL_RECORDS", "label": "Medical Records",           "vlan": 20,  "hosts": 100, "site": "HQ"},
+    {"key": "pharmacy","name": "PHARMACY",        "label": "Pharmacy",                  "vlan": 70,  "hosts": 40,  "site": "HQ"},
+    {"key": "lab",     "name": "LABORATORY",      "label": "Diagnostic Laboratory",     "vlan": 10,  "hosts": 25,  "site": "HQ"},
+    {"key": "branch",  "name": "REGIONAL_BRANCH", "label": "Regional Healthcare Branch","vlan": 60,  "hosts": 20,  "site": "BRANCH"},
+    {"key": "admin",   "name": "ADMINISTRATION",  "label": "Hospital Administration",   "vlan": 30,  "hosts": 15,  "site": "HQ"},
+    {"key": "it",      "name": "IT_MANAGEMENT",   "label": "IT Management",             "vlan": 40,  "hosts": 10,  "site": "HQ"},
+    {"key": "servers", "name": "SERVERS",         "label": "Servers",                   "vlan": 100, "hosts": 10,  "site": "HQ"}
+  ],
+  "login": {"user": "admin", "ssh": "Hie#Ssh26", "enable": "Hie#En26", "console": "Hie#Con26", "vty": "Hie#Vty26"}
+}
