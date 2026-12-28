@@ -29,6 +29,7 @@ Create the test files with `python file-transfer/make_samples.py`. Commands, fir
 | `configs/` | Full IOS configuration of every router and switch |
 | `docs/address-plan.md` | VLSM, interface, VLAN, port and cabling tables |
 | `docs/deployment-note.md` | Where the application server sits (guideline 5.7) |
+| `docs/viva-guide.md` | Demo plan, live change steps and likely viva questions |
 | `docs/topology.svg`, `.png` | Network diagram |
 | `tests/results-*.md` | Every test with the output copied from the devices |
 | `scripts/` | Python design, generator, builder and tester |
@@ -36,16 +37,17 @@ Create the test files with `python file-transfer/make_samples.py`. Commands, fir
 
 ## Design
 
-- R-ISP (AS 100) connects to R-HQ, then R-CORE, then R-BRANCH. R-HQ is the edge router.
-- OSPF Area 0 covers the HQ VLANs and the R-HQ to R-CORE link. Area 1 covers R-CORE to R-BRANCH and the Branch LAN. R-CORE is the ABR.
-- R-CORE and R-BRANCH have static default routes towards R-HQ.
-- R-HQ announces each of the seven LANs to the ISP with an exact `network` command.
-- R-HQ routes between the HQ VLANs with one sub-interface per VLAN. SW-HQ-1 and SW-HQ-2 are joined by a trunk.
+46 devices: 7 routers, 5 switches, 5 servers, 2 printers and 27 PCs, at three sites (central hospital, regional branch, emergency clinic). Every device has at least two paths.
+
+- R-ISP (AS 100) connects to R-HQ, the edge router. R-HQ announces each of the ten LANs to the ISP with an exact `network` command.
+- OSPF Area 0 is a ring: R-HQ, R-CORE, R-CORE-2, R-HQ-2, plus the HQ VLANs. Area 1 is a loop: R-CORE to R-BRANCH, R-BRANCH to R-CLINIC, R-CLINIC to R-CORE-2. R-CORE and R-CORE-2 are both ABRs.
+- R-CORE, R-CORE-2, R-HQ-2, R-BRANCH and R-CLINIC have static default routes towards R-HQ. R-BRANCH and R-CLINIC also have a floating default route (distance 200) through each other.
+- R-HQ routes between the eight HQ VLANs with one sub-interface per VLAN (router-on-a-stick). R-HQ-2 has the same sub-interfaces, and HSRP shares each VLAN's gateway between them: R-HQ is active (priority 110), R-HQ-2 is standby.
+- SW-HQ-1, SW-HQ-2 and SW-HQ-3 form a ring of trunks. Spanning Tree blocks one port; SW-HQ-1 is the root bridge.
 - DHCP-SERVER gives addresses to the Branch LAN, from inside that LAN.
 - DNS-SERVER resolves the organisation's site, `www.isp-test.com` and `files.healthexchange.com`.
 - Every router and switch has a hostname, enable secret, console and VTY passwords, a banner and SSH version 2. Telnet is off.
-- A backup link joins R-CORE and R-BRANCH in Area 1. OSPF cost 100 keeps it idle, and R-BRANCH has a second default route with distance 200 that takes over if the main link fails. This is also bonus work.
-- Access list 10 on R-HQ, R-CORE and R-BRANCH lets only IT Management open an SSH login. This is extra work beyond the guidelines (bonus, section 7).
+- Access list 10 on all six of our routers lets only IT Management open an SSH login (bonus, section 7).
 - Every PC port has port security: maximum 1, sticky, violation shutdown.
 
 ## Rebuild it
@@ -75,12 +77,16 @@ After opening the file, wait about a minute for the links, OSPF and BGP. The fir
 |---|---|---|
 | DHCP | BRANCH-PC1 | `ipconfig /all` |
 | Routes | Each router | `show ip route` |
-| OSPF | R-CORE | `show ip ospf neighbor` |
-| BGP | R-HQ | `show ip bgp summary` |
-| VLANs and trunks | SW-HQ-1 | `show vlan brief`, `show interfaces trunk` |
+| OSPF | R-CORE, R-CORE-2 | `show ip ospf neighbor` |
+| BGP | R-HQ | `show ip bgp summary`, `show ip bgp` |
+| HSRP | R-HQ, R-HQ-2 | `show standby brief` |
+| Spanning Tree | SW-HQ-1, SW-HQ-2, SW-HQ-3 | `show spanning-tree vlan 10` |
+| VLANs and trunks | Each HQ switch | `show vlan brief`, `show interfaces trunk` |
 | Port security | SW-HQ-1 | `show port-security` |
-| Failover | R-CORE, with `ping -n 40 <APP-SERVER>` running on BRANCH-PC1 | `interface GigabitEthernet0/1`, `shutdown`, later `no shutdown` |
-| SSH | IT-PC1 | `ssh -l admin <R-HQ IT gateway>` |
+| Failover 1 | R-CORE, with `ping -n 40 <APP-SERVER>` on BRANCH-PC1 | `interface GigabitEthernet0/1`, `shutdown`, later `no shutdown` |
+| Failover 2 (HSRP) | R-HQ, with `ping -n 40 <APP-SERVER>` on LAB-PC1 | `interface GigabitEthernet0/0`, `shutdown`, later `no shutdown` |
+| Failover 3 (STP) | SW-HQ-1, with `ping -n 80 <APP-SERVER>` on ADMIN-PC1 | `interface GigabitEthernet0/2`, `shutdown`, later `no shutdown` |
+| SSH | IT-PC1 | `ssh -l <user> 10.39.1.46` (R-HQ's own IT address, not the virtual gateway) |
 
 Device logins are under `login` in `project.json`.
 

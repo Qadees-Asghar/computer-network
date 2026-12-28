@@ -7,10 +7,12 @@ def tables(d):
          "| LAN | VLAN | Hosts | With growth | Network | Mask | First usable | Last usable | Broadcast | Gateway |", "|---|---|---|---|---|---|---|---|---|---|"]
     for l in d.lans.values():
         n = l["net"]; o.append(f"| {l['label']} | {l['vlan']} | {l['hosts']} | {l['need']} | {n} | {n.netmask} | {n[1]} | {n[-2]} | {n[-1]} | {l['gw']} |")
-    for t, n in [("R-HQ to R-CORE", d.links["hq_core"]), ("R-CORE to R-BRANCH", d.links["core_branch"]), ("R-CORE to R-BRANCH (backup)", d.links["backup"]), ("R-HQ to ISP (fixed by guidelines)", d.isp_link), ("ISP Internet LAN (fixed by guidelines)", d.isp_lan)]:
+    names = {"hq_core": "R-HQ to R-CORE", "hq2_core2": "R-HQ-2 to R-CORE-2", "core_core2": "R-CORE to R-CORE-2", "core_branch": "R-CORE to R-BRANCH", "core2_clinic": "R-CORE-2 to R-CLINIC", "branch_clinic": "R-BRANCH to R-CLINIC"}
+    for t, n in [(names[k], v) for k, v in d.links.items()] + [("R-HQ to ISP (fixed by guidelines)", d.isp_link), ("ISP Internet LAN (fixed by guidelines)", d.isp_lan)]:
         o.append(f"| {t} | - | - | - | {n} | {n.netmask} | {n[1]} | {n[-2]} | {n[-1]} | - |")
+    o += ["", "HQ VLAN gateways use HSRP: the gateway address is the virtual address. R-HQ has the last usable address of each HQ subnet (priority 110, active) and R-HQ-2 the one before it (standby)."]
     o += ["", "## Router interfaces", "", "| Device | Interface | Address |", "|---|---|---|"]
-    for dev in ("R-ISP", "R-HQ", "R-CORE", "R-BRANCH"):
+    for dev in [n for n in d.net_devices if n.startswith("R-")]:
         cur = None
         for c in d.config(dev):
             if c.startswith("interface "): cur = c[10:]
@@ -39,7 +41,7 @@ def deployment(d):
 | 3 | R-HQ | {hc[1]} | Routes into VLAN {n['vlan']} on sub-interface GigabitEthernet0/0.{n['vlan']} |
 | 4 | APP-SERVER | {a} | Destination, through SW-HQ-1 |
 
-If the main R-CORE to R-BRANCH link fails, hop 2 becomes {d.links["backup"][1]} on the backup link.
+If the R-CORE to R-BRANCH link fails, the packet goes the other way round the Area 1 triangle: R-BRANCH, R-CLINIC ({d.links["branch_clinic"][2]}), R-CORE-2 ({d.links["core2_clinic"][1]}), R-HQ-2 ({d.links["hq2_core2"][1]}), then the server. If R-HQ fails, R-HQ-2 takes over the gateway address {n['gw']} through HSRP.
 
 Before the first packet, the PC uses ARP to find its gateway's MAC address. Each router replaces the Ethernet header, and the IP addresses stay the same from end to end.
 
@@ -48,32 +50,39 @@ Before the first packet, the PC uses ARP to find its gateway's MAC address. Each
 
 def role(a, b):
     s = {a, b}
-    return ("eBGP" if s == {"R-ISP", "R-HQ"} else "OSPF area 0" if s == {"R-HQ", "R-CORE"} else "OSPF area 1" if s == {"R-CORE", "R-BRANCH"}
-            else "Access VLAN 60" if "SW-BRANCH" in s else "802.1Q trunk" if "SW-HQ-1" in s else "Internet LAN")
+    if s == {"R-ISP", "R-HQ"}: return "eBGP"
+    if "ISP-WEB" in s: return "Internet LAN"
+    if s <= {"R-HQ", "R-HQ-2", "R-CORE", "R-CORE-2"}: return "OSPF area 0"
+    if all(x.startswith("R-") for x in s): return "OSPF area 1"
+    if "SW-BRANCH" in s: return "Access VLAN 60"
+    if "SW-CLINIC" in s: return "Access VLAN 90"
+    return "802.1Q trunk"
 
 def svg(d):
-    pos = {n: (v[1], v[2]) for n, v in d.net_devices.items()} | {n: (h["x"], h["y"]) for n, h in d.hosts.items()} | {"ISP-WEB": (720, 80)}
-    sub = {"R-ISP": "AS 100", "R-HQ": f"AS {d.asn}, edge", "R-CORE": "ABR", "R-BRANCH": "Area 1"}
-    net = {("R-ISP", "R-HQ"): d.isp_link, ("R-HQ", "R-CORE"): d.links["hq_core"], ("R-CORE", "R-BRANCH"): d.links["core_branch"], ("R-ISP", "ISP-WEB"): d.isp_lan}
-    o = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1730 700" font-family="Arial" font-size="12"><rect width="1730" height="700" fill="#fff"/>']
-    o.append(f'<line x1="720" y1="234" x2="1470" y2="234" stroke="#64748b" stroke-width="1.6" stroke-dasharray="6 4"/><text x="1095" y="250" text-anchor="middle" fill="#0f172a">Backup, OSPF cost 100, {d.links["backup"]}</text>')
-    links = [(a, b) for a, p, b, _, _ in d.cables if (a, p) != ("R-CORE", "GigabitEthernet0/2")] + [(n, h["sw"]) for n, h in d.hosts.items()]
+    pos = {n: (v[1], v[2]) for n, v in d.net_devices.items()} | {n: (h["x"], h["y"]) for n, h in d.hosts.items()} | {"ISP-WEB": (150, 60)}
+    sub = {"R-ISP": "AS 100", "R-HQ": f"AS {d.asn}, HSRP active", "R-HQ-2": "HSRP standby", "R-CORE": "ABR", "R-CORE-2": "ABR", "R-BRANCH": "Area 1", "R-CLINIC": "Area 1"}
+    alias = {"hq": "R-HQ", "core": "R-CORE", "core2": "R-CORE-2", "branch": "R-BRANCH", "clinic": "R-CLINIC", "hq2": "R-HQ-2"}
+    net = {frozenset(alias[x] for x in k.split("_")): v for k, v in d.links.items()} | {frozenset(("R-ISP", "R-HQ")): d.isp_link}
+    W, H = 1920, 900
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Arial" font-size="12"><rect width="{W}" height="{H}" fill="#fff"/>']
+    links = [(a, b) for a, _, b, _, _ in d.cables] + [(n, h["sw"]) for n, h in d.hosts.items()]
     for a, b in links:
         (x1, y1), (x2, y2) = pos[a], pos[b]; o.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#64748b" stroke-width="1.6"/>')
     for a, b in links:
-        if a in d.net_devices and (b in d.net_devices or b == "ISP-WEB"):
+        if a in d.net_devices and b in d.net_devices and a.startswith("R-") and b.startswith("R-"):
             (x1, y1), (x2, y2) = pos[a], pos[b]; mx, my = (x1 + x2) / 2, (y1 + y2) / 2
-            t = [role(a, b)] + ([str(net[a, b])] if (a, b) in net else [])
-            off, anchor = ((0, "middle") if y1 == y2 else (8, "start"))
-            for i, s in enumerate(t): o.append(f'<text x="{mx + off}" y="{my - 8 - 14 * (len(t) - 1 - i) if y1 == y2 else my + 14 * i}" text-anchor="{anchor}" fill="#0f172a">{s}</text>')
+            t = [role(a, b), str(net.get(frozenset((a, b)), ""))]
+            for i, s_ in enumerate(t): o.append(f'<text x="{mx + 6}" y="{my - 6 + 14 * i}" fill="#0f172a">{s_}</text>')
     for n, (x, y) in pos.items():
-        col = "#1d4ed8" if n in sub else "#0f766e" if n.startswith("SW-") else "#7c3aed" if "SERVER" in n or n == "ISP-WEB" else "#475569"
-        w = 100 if "-PC" in n else 112; second = sub.get(n) or (d.hosts[n]["ip"] or "DHCP" if n in d.hosts else "198.51.100.10" if n == "ISP-WEB" else "2960")
-        o.append(f'<rect x="{x - w / 2}" y="{y - 20}" width="{w}" height="40" rx="5" fill="{col}"/><text x="{x}" y="{y - 4}" text-anchor="middle" fill="#fff" font-size="{10 if len(n) > 14 else 12}" font-weight="bold">{n}</text><text x="{x}" y="{y + 11}" text-anchor="middle" fill="#fff" font-size="11">{html.escape(str(second))}</text>')
-    for k, x in (("lab", 127), ("records", 397), ("admin", 667), ("it", 937), ("pharmacy", 1207), ("branch", 1477)):
-        l = d.lans[k]; o.append(f'<text x="{x}" y="606" text-anchor="middle" font-weight="bold">{l["label"]}</text><text x="{x}" y="622" text-anchor="middle">VLAN {l["vlan"]}, {l["net"]}</text>')
-    l = d.lans["servers"]; o.append(f'<text x="8" y="180" font-weight="bold">Servers</text><text x="8" y="196">VLAN {l["vlan"]}, {l["net"]}</text>')
-    o.append(f'<text x="865" y="670" text-anchor="middle" font-size="14">Healthcare Information Exchange System: {d.block}, AS {d.asn}, application TCP port {d.port}</text></svg>')
+        col = "#1d4ed8" if n in sub else "#0f766e" if n.startswith("SW-") else "#7c3aed" if "SERVER" in n or n == "ISP-WEB" else "#b45309" if "PRINTER" in n else "#475569"
+        w = 66 if "-PC" in n else 112; nm = n.split("-")[-1] if "-PC" in n else n
+        second = sub.get(n) or (d.hosts[n]["ip"] or "DHCP" if n in d.hosts else "198.51.100.10" if n == "ISP-WEB" else "2960")
+        if "-PC" in n: second = "." + d.hosts[n]["ip"].split(".")[-1] if d.hosts[n]["ip"] else "DHCP"
+        o.append(f'<rect x="{x - w / 2}" y="{y - 20}" width="{w}" height="40" rx="5" fill="{col}"/><text x="{x}" y="{y - 4}" text-anchor="middle" fill="#fff" font-size="{10 if len(nm) > 13 else 12}" font-weight="bold">{nm}</text><text x="{x}" y="{y + 11}" text-anchor="middle" fill="#fff" font-size="10">{html.escape(str(second))}</text>')
+    for k, x, y in (("lab", 140, 682), ("records", 440, 682), ("admin", 860, 682), ("it", 1160, 682), ("pharmacy", 1460, 682), ("radiology", 380, 842), ("bloodbank", 700, 842),
+                    ("branch", 1580, 282), ("clinic", 1580, 542), ("servers", 60, 200)):
+        l = d.lans[k]; o.append(f'<text x="{x}" y="{y}" text-anchor="middle" font-weight="bold">{l["label"]}</text><text x="{x}" y="{y + 15}" text-anchor="middle">VLAN {l["vlan"]}, {l["net"]}</text>')
+    o.append(f'<text x="{W / 2}" y="{H - 14}" text-anchor="middle" font-size="14">Healthcare Information Exchange System: {d.block}, AS {d.asn}, application TCP port {d.port}. PC boxes show the last byte of the address.</text></svg>')
     return "\n".join(o)
 
 if __name__ == "__main__":

@@ -1,68 +1,120 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1730 700" font-family="Arial" font-size="12"><rect width="1730" height="700" fill="#fff"/>
-<line x1="720" y1="234" x2="1470" y2="234" stroke="#64748b" stroke-width="1.6" stroke-dasharray="6 4"/><text x="1095" y="250" text-anchor="middle" fill="#0f172a">Backup, OSPF cost 100, 10.39.1.72/30</text>
-<line x1="360" y1="80" x2="360" y2="220" stroke="#64748b" stroke-width="1.6"/>
-<line x1="360" y1="220" x2="720" y2="220" stroke="#64748b" stroke-width="1.6"/>
-<line x1="720" y1="220" x2="1470" y2="220" stroke="#64748b" stroke-width="1.6"/>
-<line x1="360" y1="220" x2="260" y2="400" stroke="#64748b" stroke-width="1.6"/>
-<line x1="260" y1="400" x2="720" y2="400" stroke="#64748b" stroke-width="1.6"/>
-<line x1="1470" y1="220" x2="1470" y2="400" stroke="#64748b" stroke-width="1.6"/>
-<line x1="360" y1="80" x2="720" y2="80" stroke="#64748b" stroke-width="1.6"/>
-<line x1="60" y1="560" x2="260" y2="400" stroke="#64748b" stroke-width="1.6"/>
-<line x1="195" y1="560" x2="260" y2="400" stroke="#64748b" stroke-width="1.6"/>
-<line x1="330" y1="560" x2="260" y2="400" stroke="#64748b" stroke-width="1.6"/>
-<line x1="465" y1="560" x2="260" y2="400" stroke="#64748b" stroke-width="1.6"/>
-<line x1="600" y1="560" x2="720" y2="400" stroke="#64748b" stroke-width="1.6"/>
-<line x1="735" y1="560" x2="720" y2="400" stroke="#64748b" stroke-width="1.6"/>
-<line x1="870" y1="560" x2="720" y2="400" stroke="#64748b" stroke-width="1.6"/>
-<line x1="1005" y1="560" x2="720" y2="400" stroke="#64748b" stroke-width="1.6"/>
-<line x1="1140" y1="560" x2="720" y2="400" stroke="#64748b" stroke-width="1.6"/>
-<line x1="1275" y1="560" x2="720" y2="400" stroke="#64748b" stroke-width="1.6"/>
-<line x1="90" y1="240" x2="260" y2="400" stroke="#64748b" stroke-width="1.6"/>
-<line x1="90" y1="340" x2="260" y2="400" stroke="#64748b" stroke-width="1.6"/>
-<line x1="90" y1="440" x2="260" y2="400" stroke="#64748b" stroke-width="1.6"/>
-<line x1="1410" y1="560" x2="1470" y2="400" stroke="#64748b" stroke-width="1.6"/>
-<line x1="1545" y1="560" x2="1470" y2="400" stroke="#64748b" stroke-width="1.6"/>
-<line x1="1650" y1="420" x2="1470" y2="400" stroke="#64748b" stroke-width="1.6"/>
-<text x="368.0" y="150.0" text-anchor="start" fill="#0f172a">eBGP</text>
-<text x="368.0" y="164.0" text-anchor="start" fill="#0f172a">203.0.113.0/30</text>
-<text x="540.0" y="198.0" text-anchor="middle" fill="#0f172a">OSPF area 0</text>
-<text x="540.0" y="212.0" text-anchor="middle" fill="#0f172a">10.39.1.64/30</text>
-<text x="1095.0" y="198.0" text-anchor="middle" fill="#0f172a">OSPF area 1</text>
-<text x="1095.0" y="212.0" text-anchor="middle" fill="#0f172a">10.39.1.68/30</text>
-<text x="318.0" y="310.0" text-anchor="start" fill="#0f172a">802.1Q trunk</text>
-<text x="490.0" y="392.0" text-anchor="middle" fill="#0f172a">802.1Q trunk</text>
-<text x="1478.0" y="310.0" text-anchor="start" fill="#0f172a">Access VLAN 60</text>
-<text x="540.0" y="58.0" text-anchor="middle" fill="#0f172a">Internet LAN</text>
-<text x="540.0" y="72.0" text-anchor="middle" fill="#0f172a">198.51.100.0/24</text>
-<rect x="304.0" y="200" width="112" height="40" rx="5" fill="#1d4ed8"/><text x="360" y="216" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">R-HQ</text><text x="360" y="231" text-anchor="middle" fill="#fff" font-size="11">AS 65039, edge</text>
-<rect x="664.0" y="200" width="112" height="40" rx="5" fill="#1d4ed8"/><text x="720" y="216" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">R-CORE</text><text x="720" y="231" text-anchor="middle" fill="#fff" font-size="11">ABR</text>
-<rect x="1414.0" y="200" width="112" height="40" rx="5" fill="#1d4ed8"/><text x="1470" y="216" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">R-BRANCH</text><text x="1470" y="231" text-anchor="middle" fill="#fff" font-size="11">Area 1</text>
-<rect x="304.0" y="60" width="112" height="40" rx="5" fill="#1d4ed8"/><text x="360" y="76" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">R-ISP</text><text x="360" y="91" text-anchor="middle" fill="#fff" font-size="11">AS 100</text>
-<rect x="204.0" y="380" width="112" height="40" rx="5" fill="#0f766e"/><text x="260" y="396" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">SW-HQ-1</text><text x="260" y="411" text-anchor="middle" fill="#fff" font-size="11">2960</text>
-<rect x="664.0" y="380" width="112" height="40" rx="5" fill="#0f766e"/><text x="720" y="396" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">SW-HQ-2</text><text x="720" y="411" text-anchor="middle" fill="#fff" font-size="11">2960</text>
-<rect x="1414.0" y="380" width="112" height="40" rx="5" fill="#0f766e"/><text x="1470" y="396" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">SW-BRANCH</text><text x="1470" y="411" text-anchor="middle" fill="#fff" font-size="11">2960</text>
-<rect x="10.0" y="540" width="100" height="40" rx="5" fill="#475569"/><text x="60" y="556" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">LAB-PC1</text><text x="60" y="571" text-anchor="middle" fill="#fff" font-size="11">10.39.0.203</text>
-<rect x="145.0" y="540" width="100" height="40" rx="5" fill="#475569"/><text x="195" y="556" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">LAB-PC2</text><text x="195" y="571" text-anchor="middle" fill="#fff" font-size="11">10.39.0.204</text>
-<rect x="280.0" y="540" width="100" height="40" rx="5" fill="#475569"/><text x="330" y="556" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">RECORDS-PC1</text><text x="330" y="571" text-anchor="middle" fill="#fff" font-size="11">10.39.0.11</text>
-<rect x="415.0" y="540" width="100" height="40" rx="5" fill="#475569"/><text x="465" y="556" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">RECORDS-PC2</text><text x="465" y="571" text-anchor="middle" fill="#fff" font-size="11">10.39.0.12</text>
-<rect x="550.0" y="540" width="100" height="40" rx="5" fill="#475569"/><text x="600" y="556" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">ADMIN-PC1</text><text x="600" y="571" text-anchor="middle" fill="#fff" font-size="11">10.39.1.11</text>
-<rect x="685.0" y="540" width="100" height="40" rx="5" fill="#475569"/><text x="735" y="556" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">ADMIN-PC2</text><text x="735" y="571" text-anchor="middle" fill="#fff" font-size="11">10.39.1.12</text>
-<rect x="820.0" y="540" width="100" height="40" rx="5" fill="#475569"/><text x="870" y="556" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">IT-PC1</text><text x="870" y="571" text-anchor="middle" fill="#fff" font-size="11">10.39.1.43</text>
-<rect x="955.0" y="540" width="100" height="40" rx="5" fill="#475569"/><text x="1005" y="556" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">IT-PC2</text><text x="1005" y="571" text-anchor="middle" fill="#fff" font-size="11">10.39.1.44</text>
-<rect x="1090.0" y="540" width="100" height="40" rx="5" fill="#475569"/><text x="1140" y="556" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PHARMACY-PC1</text><text x="1140" y="571" text-anchor="middle" fill="#fff" font-size="11">10.39.0.139</text>
-<rect x="1225.0" y="540" width="100" height="40" rx="5" fill="#475569"/><text x="1275" y="556" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PHARMACY-PC2</text><text x="1275" y="571" text-anchor="middle" fill="#fff" font-size="11">10.39.0.140</text>
-<rect x="34.0" y="220" width="112" height="40" rx="5" fill="#7c3aed"/><text x="90" y="236" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">WEB-SERVER</text><text x="90" y="251" text-anchor="middle" fill="#fff" font-size="11">10.39.1.51</text>
-<rect x="34.0" y="320" width="112" height="40" rx="5" fill="#7c3aed"/><text x="90" y="336" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">DNS-SERVER</text><text x="90" y="351" text-anchor="middle" fill="#fff" font-size="11">10.39.1.50</text>
-<rect x="34.0" y="420" width="112" height="40" rx="5" fill="#7c3aed"/><text x="90" y="436" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">APP-SERVER</text><text x="90" y="451" text-anchor="middle" fill="#fff" font-size="11">10.39.1.52</text>
-<rect x="1360.0" y="540" width="100" height="40" rx="5" fill="#475569"/><text x="1410" y="556" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">BRANCH-PC1</text><text x="1410" y="571" text-anchor="middle" fill="#fff" font-size="11">DHCP</text>
-<rect x="1495.0" y="540" width="100" height="40" rx="5" fill="#475569"/><text x="1545" y="556" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">BRANCH-PC2</text><text x="1545" y="571" text-anchor="middle" fill="#fff" font-size="11">DHCP</text>
-<rect x="1594.0" y="400" width="112" height="40" rx="5" fill="#7c3aed"/><text x="1650" y="416" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">DHCP-SERVER</text><text x="1650" y="431" text-anchor="middle" fill="#fff" font-size="11">10.39.0.226</text>
-<rect x="664.0" y="60" width="112" height="40" rx="5" fill="#7c3aed"/><text x="720" y="76" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">ISP-WEB</text><text x="720" y="91" text-anchor="middle" fill="#fff" font-size="11">198.51.100.10</text>
-<text x="127" y="606" text-anchor="middle" font-weight="bold">Diagnostic Laboratory</text><text x="127" y="622" text-anchor="middle">VLAN 10, 10.39.0.192/27</text>
-<text x="397" y="606" text-anchor="middle" font-weight="bold">Medical Records</text><text x="397" y="622" text-anchor="middle">VLAN 20, 10.39.0.0/25</text>
-<text x="667" y="606" text-anchor="middle" font-weight="bold">Hospital Administration</text><text x="667" y="622" text-anchor="middle">VLAN 30, 10.39.1.0/27</text>
-<text x="937" y="606" text-anchor="middle" font-weight="bold">IT Management</text><text x="937" y="622" text-anchor="middle">VLAN 40, 10.39.1.32/28</text>
-<text x="1207" y="606" text-anchor="middle" font-weight="bold">Pharmacy</text><text x="1207" y="622" text-anchor="middle">VLAN 70, 10.39.0.128/26</text>
-<text x="1477" y="606" text-anchor="middle" font-weight="bold">Regional Healthcare Branch</text><text x="1477" y="622" text-anchor="middle">VLAN 60, 10.39.0.224/27</text>
-<text x="8" y="180" font-weight="bold">Servers</text><text x="8" y="196">VLAN 100, 10.39.1.48/28</text>
-<text x="865" y="670" text-anchor="middle" font-size="14">Healthcare Information Exchange System: 10.39.0.0/16, AS 65039, application TCP port 5039</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 900" font-family="Arial" font-size="12"><rect width="1920" height="900" fill="#fff"/>
+<line x1="420" y1="60" x2="420" y2="200" stroke="#64748b" stroke-width="1.6"/>
+<line x1="420" y1="60" x2="150" y2="60" stroke="#64748b" stroke-width="1.6"/>
+<line x1="420" y1="200" x2="1060" y2="120" stroke="#64748b" stroke-width="1.6"/>
+<line x1="760" y1="200" x2="1060" y2="380" stroke="#64748b" stroke-width="1.6"/>
+<line x1="1060" y1="120" x2="1060" y2="380" stroke="#64748b" stroke-width="1.6"/>
+<line x1="1060" y1="120" x2="1360" y2="120" stroke="#64748b" stroke-width="1.6"/>
+<line x1="1060" y1="380" x2="1360" y2="380" stroke="#64748b" stroke-width="1.6"/>
+<line x1="1360" y1="120" x2="1360" y2="380" stroke="#64748b" stroke-width="1.6"/>
+<line x1="420" y1="200" x2="300" y2="400" stroke="#64748b" stroke-width="1.6"/>
+<line x1="760" y1="200" x2="760" y2="400" stroke="#64748b" stroke-width="1.6"/>
+<line x1="300" y1="400" x2="760" y2="400" stroke="#64748b" stroke-width="1.6"/>
+<line x1="300" y1="400" x2="530" y2="540" stroke="#64748b" stroke-width="1.6"/>
+<line x1="760" y1="400" x2="530" y2="540" stroke="#64748b" stroke-width="1.6"/>
+<line x1="1360" y1="120" x2="1620" y2="120" stroke="#64748b" stroke-width="1.6"/>
+<line x1="1360" y1="380" x2="1620" y2="380" stroke="#64748b" stroke-width="1.6"/>
+<line x1="40" y1="640" x2="300" y2="400" stroke="#64748b" stroke-width="1.6"/>
+<line x1="140" y1="640" x2="300" y2="400" stroke="#64748b" stroke-width="1.6"/>
+<line x1="240" y1="640" x2="300" y2="400" stroke="#64748b" stroke-width="1.6"/>
+<line x1="340" y1="640" x2="300" y2="400" stroke="#64748b" stroke-width="1.6"/>
+<line x1="440" y1="640" x2="300" y2="400" stroke="#64748b" stroke-width="1.6"/>
+<line x1="540" y1="640" x2="300" y2="400" stroke="#64748b" stroke-width="1.6"/>
+<line x1="640" y1="640" x2="300" y2="400" stroke="#64748b" stroke-width="1.6"/>
+<line x1="760" y1="640" x2="760" y2="400" stroke="#64748b" stroke-width="1.6"/>
+<line x1="860" y1="640" x2="760" y2="400" stroke="#64748b" stroke-width="1.6"/>
+<line x1="960" y1="640" x2="760" y2="400" stroke="#64748b" stroke-width="1.6"/>
+<line x1="1060" y1="640" x2="760" y2="400" stroke="#64748b" stroke-width="1.6"/>
+<line x1="1160" y1="640" x2="760" y2="400" stroke="#64748b" stroke-width="1.6"/>
+<line x1="1260" y1="640" x2="760" y2="400" stroke="#64748b" stroke-width="1.6"/>
+<line x1="1360" y1="640" x2="760" y2="400" stroke="#64748b" stroke-width="1.6"/>
+<line x1="1460" y1="640" x2="760" y2="400" stroke="#64748b" stroke-width="1.6"/>
+<line x1="1560" y1="640" x2="760" y2="400" stroke="#64748b" stroke-width="1.6"/>
+<line x1="280" y1="800" x2="530" y2="540" stroke="#64748b" stroke-width="1.6"/>
+<line x1="380" y1="800" x2="530" y2="540" stroke="#64748b" stroke-width="1.6"/>
+<line x1="480" y1="800" x2="530" y2="540" stroke="#64748b" stroke-width="1.6"/>
+<line x1="600" y1="800" x2="530" y2="540" stroke="#64748b" stroke-width="1.6"/>
+<line x1="700" y1="800" x2="530" y2="540" stroke="#64748b" stroke-width="1.6"/>
+<line x1="800" y1="800" x2="530" y2="540" stroke="#64748b" stroke-width="1.6"/>
+<line x1="60" y1="240" x2="300" y2="400" stroke="#64748b" stroke-width="1.6"/>
+<line x1="60" y1="330" x2="300" y2="400" stroke="#64748b" stroke-width="1.6"/>
+<line x1="60" y1="420" x2="300" y2="400" stroke="#64748b" stroke-width="1.6"/>
+<line x1="1480" y1="240" x2="1620" y2="120" stroke="#64748b" stroke-width="1.6"/>
+<line x1="1580" y1="240" x2="1620" y2="120" stroke="#64748b" stroke-width="1.6"/>
+<line x1="1680" y1="240" x2="1620" y2="120" stroke="#64748b" stroke-width="1.6"/>
+<line x1="1790" y1="240" x2="1620" y2="120" stroke="#64748b" stroke-width="1.6"/>
+<line x1="1830" y1="120" x2="1620" y2="120" stroke="#64748b" stroke-width="1.6"/>
+<line x1="1480" y1="500" x2="1620" y2="380" stroke="#64748b" stroke-width="1.6"/>
+<line x1="1580" y1="500" x2="1620" y2="380" stroke="#64748b" stroke-width="1.6"/>
+<line x1="1680" y1="500" x2="1620" y2="380" stroke="#64748b" stroke-width="1.6"/>
+<text x="426.0" y="124.0" fill="#0f172a">eBGP</text>
+<text x="426.0" y="138.0" fill="#0f172a">203.0.113.0/30</text>
+<text x="746.0" y="154.0" fill="#0f172a">OSPF area 0</text>
+<text x="746.0" y="168.0" fill="#0f172a">10.39.1.112/30</text>
+<text x="916.0" y="284.0" fill="#0f172a">OSPF area 0</text>
+<text x="916.0" y="298.0" fill="#0f172a">10.39.1.116/30</text>
+<text x="1066.0" y="244.0" fill="#0f172a">OSPF area 0</text>
+<text x="1066.0" y="258.0" fill="#0f172a">10.39.1.120/30</text>
+<text x="1216.0" y="114.0" fill="#0f172a">OSPF area 1</text>
+<text x="1216.0" y="128.0" fill="#0f172a">10.39.1.124/30</text>
+<text x="1216.0" y="374.0" fill="#0f172a">OSPF area 1</text>
+<text x="1216.0" y="388.0" fill="#0f172a">10.39.1.128/30</text>
+<text x="1366.0" y="244.0" fill="#0f172a">OSPF area 1</text>
+<text x="1366.0" y="258.0" fill="#0f172a">10.39.1.132/30</text>
+<rect x="364.0" y="40" width="112" height="40" rx="5" fill="#1d4ed8"/><text x="420" y="56" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">R-ISP</text><text x="420" y="71" text-anchor="middle" fill="#fff" font-size="10">AS 100</text>
+<rect x="364.0" y="180" width="112" height="40" rx="5" fill="#1d4ed8"/><text x="420" y="196" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">R-HQ</text><text x="420" y="211" text-anchor="middle" fill="#fff" font-size="10">AS 65039, HSRP active</text>
+<rect x="704.0" y="180" width="112" height="40" rx="5" fill="#1d4ed8"/><text x="760" y="196" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">R-HQ-2</text><text x="760" y="211" text-anchor="middle" fill="#fff" font-size="10">HSRP standby</text>
+<rect x="1004.0" y="100" width="112" height="40" rx="5" fill="#1d4ed8"/><text x="1060" y="116" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">R-CORE</text><text x="1060" y="131" text-anchor="middle" fill="#fff" font-size="10">ABR</text>
+<rect x="1004.0" y="360" width="112" height="40" rx="5" fill="#1d4ed8"/><text x="1060" y="376" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">R-CORE-2</text><text x="1060" y="391" text-anchor="middle" fill="#fff" font-size="10">ABR</text>
+<rect x="1304.0" y="100" width="112" height="40" rx="5" fill="#1d4ed8"/><text x="1360" y="116" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">R-BRANCH</text><text x="1360" y="131" text-anchor="middle" fill="#fff" font-size="10">Area 1</text>
+<rect x="1304.0" y="360" width="112" height="40" rx="5" fill="#1d4ed8"/><text x="1360" y="376" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">R-CLINIC</text><text x="1360" y="391" text-anchor="middle" fill="#fff" font-size="10">Area 1</text>
+<rect x="244.0" y="380" width="112" height="40" rx="5" fill="#0f766e"/><text x="300" y="396" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">SW-HQ-1</text><text x="300" y="411" text-anchor="middle" fill="#fff" font-size="10">2960</text>
+<rect x="704.0" y="380" width="112" height="40" rx="5" fill="#0f766e"/><text x="760" y="396" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">SW-HQ-2</text><text x="760" y="411" text-anchor="middle" fill="#fff" font-size="10">2960</text>
+<rect x="474.0" y="520" width="112" height="40" rx="5" fill="#0f766e"/><text x="530" y="536" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">SW-HQ-3</text><text x="530" y="551" text-anchor="middle" fill="#fff" font-size="10">2960</text>
+<rect x="1564.0" y="100" width="112" height="40" rx="5" fill="#0f766e"/><text x="1620" y="116" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">SW-BRANCH</text><text x="1620" y="131" text-anchor="middle" fill="#fff" font-size="10">2960</text>
+<rect x="1564.0" y="360" width="112" height="40" rx="5" fill="#0f766e"/><text x="1620" y="376" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">SW-CLINIC</text><text x="1620" y="391" text-anchor="middle" fill="#fff" font-size="10">2960</text>
+<rect x="7.0" y="620" width="66" height="40" rx="5" fill="#475569"/><text x="40" y="636" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PC1</text><text x="40" y="651" text-anchor="middle" fill="#fff" font-size="10">.203</text>
+<rect x="107.0" y="620" width="66" height="40" rx="5" fill="#475569"/><text x="140" y="636" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PC2</text><text x="140" y="651" text-anchor="middle" fill="#fff" font-size="10">.204</text>
+<rect x="207.0" y="620" width="66" height="40" rx="5" fill="#475569"/><text x="240" y="636" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PC3</text><text x="240" y="651" text-anchor="middle" fill="#fff" font-size="10">.202</text>
+<rect x="307.0" y="620" width="66" height="40" rx="5" fill="#475569"/><text x="340" y="636" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PC1</text><text x="340" y="651" text-anchor="middle" fill="#fff" font-size="10">.11</text>
+<rect x="407.0" y="620" width="66" height="40" rx="5" fill="#475569"/><text x="440" y="636" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PC2</text><text x="440" y="651" text-anchor="middle" fill="#fff" font-size="10">.12</text>
+<rect x="507.0" y="620" width="66" height="40" rx="5" fill="#475569"/><text x="540" y="636" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PC3</text><text x="540" y="651" text-anchor="middle" fill="#fff" font-size="10">.10</text>
+<rect x="584.0" y="620" width="112" height="40" rx="5" fill="#b45309"/><text x="640" y="636" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">RECORDS-PRINTER</text><text x="640" y="651" text-anchor="middle" fill="#fff" font-size="10">10.39.0.20</text>
+<rect x="727.0" y="620" width="66" height="40" rx="5" fill="#475569"/><text x="760" y="636" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PC1</text><text x="760" y="651" text-anchor="middle" fill="#fff" font-size="10">.11</text>
+<rect x="827.0" y="620" width="66" height="40" rx="5" fill="#475569"/><text x="860" y="636" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PC2</text><text x="860" y="651" text-anchor="middle" fill="#fff" font-size="10">.12</text>
+<rect x="927.0" y="620" width="66" height="40" rx="5" fill="#475569"/><text x="960" y="636" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PC3</text><text x="960" y="651" text-anchor="middle" fill="#fff" font-size="10">.10</text>
+<rect x="1027.0" y="620" width="66" height="40" rx="5" fill="#475569"/><text x="1060" y="636" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PC1</text><text x="1060" y="651" text-anchor="middle" fill="#fff" font-size="10">.43</text>
+<rect x="1127.0" y="620" width="66" height="40" rx="5" fill="#475569"/><text x="1160" y="636" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PC2</text><text x="1160" y="651" text-anchor="middle" fill="#fff" font-size="10">.44</text>
+<rect x="1227.0" y="620" width="66" height="40" rx="5" fill="#475569"/><text x="1260" y="636" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PC3</text><text x="1260" y="651" text-anchor="middle" fill="#fff" font-size="10">.42</text>
+<rect x="1327.0" y="620" width="66" height="40" rx="5" fill="#475569"/><text x="1360" y="636" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PC1</text><text x="1360" y="651" text-anchor="middle" fill="#fff" font-size="10">.139</text>
+<rect x="1427.0" y="620" width="66" height="40" rx="5" fill="#475569"/><text x="1460" y="636" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PC2</text><text x="1460" y="651" text-anchor="middle" fill="#fff" font-size="10">.140</text>
+<rect x="1527.0" y="620" width="66" height="40" rx="5" fill="#475569"/><text x="1560" y="636" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PC3</text><text x="1560" y="651" text-anchor="middle" fill="#fff" font-size="10">.138</text>
+<rect x="247.0" y="780" width="66" height="40" rx="5" fill="#475569"/><text x="280" y="796" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PC1</text><text x="280" y="811" text-anchor="middle" fill="#fff" font-size="10">.75</text>
+<rect x="347.0" y="780" width="66" height="40" rx="5" fill="#475569"/><text x="380" y="796" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PC2</text><text x="380" y="811" text-anchor="middle" fill="#fff" font-size="10">.76</text>
+<rect x="447.0" y="780" width="66" height="40" rx="5" fill="#475569"/><text x="480" y="796" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PC3</text><text x="480" y="811" text-anchor="middle" fill="#fff" font-size="10">.74</text>
+<rect x="567.0" y="780" width="66" height="40" rx="5" fill="#475569"/><text x="600" y="796" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PC1</text><text x="600" y="811" text-anchor="middle" fill="#fff" font-size="10">.91</text>
+<rect x="667.0" y="780" width="66" height="40" rx="5" fill="#475569"/><text x="700" y="796" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PC2</text><text x="700" y="811" text-anchor="middle" fill="#fff" font-size="10">.92</text>
+<rect x="767.0" y="780" width="66" height="40" rx="5" fill="#475569"/><text x="800" y="796" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PC3</text><text x="800" y="811" text-anchor="middle" fill="#fff" font-size="10">.90</text>
+<rect x="4.0" y="220" width="112" height="40" rx="5" fill="#7c3aed"/><text x="60" y="236" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">WEB-SERVER</text><text x="60" y="251" text-anchor="middle" fill="#fff" font-size="10">10.39.1.51</text>
+<rect x="4.0" y="310" width="112" height="40" rx="5" fill="#7c3aed"/><text x="60" y="326" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">DNS-SERVER</text><text x="60" y="341" text-anchor="middle" fill="#fff" font-size="10">10.39.1.50</text>
+<rect x="4.0" y="400" width="112" height="40" rx="5" fill="#7c3aed"/><text x="60" y="416" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">APP-SERVER</text><text x="60" y="431" text-anchor="middle" fill="#fff" font-size="10">10.39.1.52</text>
+<rect x="1447.0" y="220" width="66" height="40" rx="5" fill="#475569"/><text x="1480" y="236" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PC1</text><text x="1480" y="251" text-anchor="middle" fill="#fff" font-size="10">DHCP</text>
+<rect x="1547.0" y="220" width="66" height="40" rx="5" fill="#475569"/><text x="1580" y="236" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PC2</text><text x="1580" y="251" text-anchor="middle" fill="#fff" font-size="10">DHCP</text>
+<rect x="1647.0" y="220" width="66" height="40" rx="5" fill="#475569"/><text x="1680" y="236" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PC3</text><text x="1680" y="251" text-anchor="middle" fill="#fff" font-size="10">DHCP</text>
+<rect x="1734.0" y="220" width="112" height="40" rx="5" fill="#b45309"/><text x="1790" y="236" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">BRANCH-PRINTER</text><text x="1790" y="251" text-anchor="middle" fill="#fff" font-size="10">10.39.0.229</text>
+<rect x="1774.0" y="100" width="112" height="40" rx="5" fill="#7c3aed"/><text x="1830" y="116" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">DHCP-SERVER</text><text x="1830" y="131" text-anchor="middle" fill="#fff" font-size="10">10.39.0.226</text>
+<rect x="1447.0" y="480" width="66" height="40" rx="5" fill="#475569"/><text x="1480" y="496" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PC1</text><text x="1480" y="511" text-anchor="middle" fill="#fff" font-size="10">.107</text>
+<rect x="1547.0" y="480" width="66" height="40" rx="5" fill="#475569"/><text x="1580" y="496" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PC2</text><text x="1580" y="511" text-anchor="middle" fill="#fff" font-size="10">.108</text>
+<rect x="1647.0" y="480" width="66" height="40" rx="5" fill="#475569"/><text x="1680" y="496" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">PC3</text><text x="1680" y="511" text-anchor="middle" fill="#fff" font-size="10">.106</text>
+<rect x="94.0" y="40" width="112" height="40" rx="5" fill="#7c3aed"/><text x="150" y="56" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">ISP-WEB</text><text x="150" y="71" text-anchor="middle" fill="#fff" font-size="10">198.51.100.10</text>
+<text x="140" y="682" text-anchor="middle" font-weight="bold">Diagnostic Laboratory</text><text x="140" y="697" text-anchor="middle">VLAN 10, 10.39.0.192/27</text>
+<text x="440" y="682" text-anchor="middle" font-weight="bold">Medical Records</text><text x="440" y="697" text-anchor="middle">VLAN 20, 10.39.0.0/25</text>
+<text x="860" y="682" text-anchor="middle" font-weight="bold">Hospital Administration</text><text x="860" y="697" text-anchor="middle">VLAN 30, 10.39.1.0/27</text>
+<text x="1160" y="682" text-anchor="middle" font-weight="bold">IT Management</text><text x="1160" y="697" text-anchor="middle">VLAN 40, 10.39.1.32/28</text>
+<text x="1460" y="682" text-anchor="middle" font-weight="bold">Pharmacy</text><text x="1460" y="697" text-anchor="middle">VLAN 70, 10.39.0.128/26</text>
+<text x="380" y="842" text-anchor="middle" font-weight="bold">Radiology</text><text x="380" y="857" text-anchor="middle">VLAN 50, 10.39.1.64/28</text>
+<text x="700" y="842" text-anchor="middle" font-weight="bold">Blood Bank</text><text x="700" y="857" text-anchor="middle">VLAN 80, 10.39.1.80/28</text>
+<text x="1580" y="282" text-anchor="middle" font-weight="bold">Regional Healthcare Branch</text><text x="1580" y="297" text-anchor="middle">VLAN 60, 10.39.0.224/27</text>
+<text x="1580" y="542" text-anchor="middle" font-weight="bold">Emergency Clinic</text><text x="1580" y="557" text-anchor="middle">VLAN 90, 10.39.1.96/28</text>
+<text x="60" y="200" text-anchor="middle" font-weight="bold">Servers</text><text x="60" y="215" text-anchor="middle">VLAN 100, 10.39.1.48/28</text>
+<text x="960.0" y="886" text-anchor="middle" font-size="14">Healthcare Information Exchange System: 10.39.0.0/16, AS 65039, application TCP port 5039. PC boxes show the last byte of the address.</text></svg>

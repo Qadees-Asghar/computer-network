@@ -9,11 +9,11 @@
 | Hop | Device | Address shown by tracert | Why |
 |---|---|---|---|
 | 1 | R-BRANCH | 10.39.0.225 | Default gateway of the Branch LAN |
-| 2 | R-CORE | 10.39.1.69 | Area border router between Area 1 and Area 0 |
-| 3 | R-HQ | 10.39.1.65 | Routes into VLAN 100 on sub-interface GigabitEthernet0/0.100 |
+| 2 | R-CORE | 10.39.1.125 | Area border router between Area 1 and Area 0 |
+| 3 | R-HQ | 10.39.1.113 | Routes into VLAN 100 on sub-interface GigabitEthernet0/0.100 |
 | 4 | APP-SERVER | 10.39.1.52 | Destination, through SW-HQ-1 |
 
-If the main R-CORE to R-BRANCH link fails, hop 2 becomes 10.39.1.73 on the backup link.
+If the R-CORE to R-BRANCH link fails, the packet goes the other way round the Area 1 triangle: R-BRANCH, R-CLINIC (10.39.1.134), R-CORE-2 (10.39.1.129), R-HQ-2 (10.39.1.117), then the server. If R-HQ fails, R-HQ-2 takes over the gateway address 10.39.1.49 through HSRP.
 
 Before the first packet, the PC uses ARP to find its gateway's MAC address. Each router replaces the Ethernet header, and the IP addresses stay the same from end to end.
 

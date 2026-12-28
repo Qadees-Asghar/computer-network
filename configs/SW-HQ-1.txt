@@ -26,12 +26,19 @@ exit
 vlan 40
 name IT_MANAGEMENT
 exit
+vlan 50
+name RADIOLOGY
+exit
 vlan 70
 name PHARMACY
+exit
+vlan 80
+name BLOOD_BANK
 exit
 vlan 100
 name SERVERS
 exit
+spanning-tree vlan 10,20,30,40,50,70,80,100 priority 4096
 interface FastEthernet0/1
 description LAB-PC1
 switchport mode access
@@ -55,6 +62,17 @@ switchport port-security violation shutdown
 no shutdown
 exit
 interface FastEthernet0/3
+description LAB-PC3
+switchport mode access
+switchport access vlan 10
+spanning-tree portfast
+switchport port-security
+switchport port-security maximum 1
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+no shutdown
+exit
+interface FastEthernet0/4
 description RECORDS-PC1
 switchport mode access
 switchport access vlan 20
@@ -65,7 +83,7 @@ switchport port-security mac-address sticky
 switchport port-security violation shutdown
 no shutdown
 exit
-interface FastEthernet0/4
+interface FastEthernet0/5
 description RECORDS-PC2
 switchport mode access
 switchport access vlan 20
@@ -74,6 +92,24 @@ switchport port-security
 switchport port-security maximum 1
 switchport port-security mac-address sticky
 switchport port-security violation shutdown
+no shutdown
+exit
+interface FastEthernet0/6
+description RECORDS-PC3
+switchport mode access
+switchport access vlan 20
+spanning-tree portfast
+switchport port-security
+switchport port-security maximum 1
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+no shutdown
+exit
+interface FastEthernet0/7
+description RECORDS-PRINTER
+switchport mode access
+switchport access vlan 20
+spanning-tree portfast
 no shutdown
 exit
 interface FastEthernet0/21
@@ -100,13 +136,19 @@ exit
 interface GigabitEthernet0/1
 description Trunk to R-HQ
 switchport mode trunk
-switchport trunk allowed vlan 10,20,30,40,70,100
+switchport trunk allowed vlan 10,20,30,40,50,70,80,100
 no shutdown
 exit
 interface GigabitEthernet0/2
 description Trunk to SW-HQ-2
 switchport mode trunk
-switchport trunk allowed vlan 10,20,30,40,70,100
+switchport trunk allowed vlan 10,20,30,40,50,70,80,100
+no shutdown
+exit
+interface FastEthernet0/24
+description Trunk to SW-HQ-3
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,50,70,80,100
 no shutdown
 exit
 interface Vlan40

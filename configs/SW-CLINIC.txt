@@ -1,0 +1,76 @@
+enable
+configure terminal
+hostname SW-CLINIC
+no ip domain-lookup
+service password-encryption
+enable secret Hie#En26
+username admin secret Hie#Ssh26
+banner motd #Authorized access only. Healthcare Information Exchange network.#
+ip domain-name healthexchange.com
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+line console 0
+password Hie#Con26
+login
+logging synchronous
+exit
+vlan 90
+name EMERGENCY_CLINIC
+exit
+interface FastEthernet0/1
+description CLINIC-PC1
+switchport mode access
+switchport access vlan 90
+spanning-tree portfast
+switchport port-security
+switchport port-security maximum 1
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+no shutdown
+exit
+interface FastEthernet0/2
+description CLINIC-PC2
+switchport mode access
+switchport access vlan 90
+spanning-tree portfast
+switchport port-security
+switchport port-security maximum 1
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+no shutdown
+exit
+interface FastEthernet0/3
+description CLINIC-PC3
+switchport mode access
+switchport access vlan 90
+spanning-tree portfast
+switchport port-security
+switchport port-security maximum 1
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+no shutdown
+exit
+interface GigabitEthernet0/1
+description To R-CLINIC
+switchport mode access
+switchport access vlan 90
+no shutdown
+exit
+interface Vlan90
+description Management
+ip address 10.39.1.99 255.255.255.240
+no shutdown
+exit
+ip default-gateway 10.39.1.97
+line vty 0 4
+password Hie#Vty26
+login local
+transport input ssh
+exit
+line vty 5 15
+password Hie#Vty26
+login local
+transport input ssh
+exit
+end
+write memory

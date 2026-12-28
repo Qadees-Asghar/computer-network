@@ -26,12 +26,19 @@ exit
 vlan 40
 name IT_MANAGEMENT
 exit
+vlan 50
+name RADIOLOGY
+exit
 vlan 70
 name PHARMACY
+exit
+vlan 80
+name BLOOD_BANK
 exit
 vlan 100
 name SERVERS
 exit
+spanning-tree vlan 10,20,30,40,50,70,80,100 priority 8192
 interface FastEthernet0/1
 description ADMIN-PC1
 switchport mode access
@@ -55,6 +62,17 @@ switchport port-security violation shutdown
 no shutdown
 exit
 interface FastEthernet0/3
+description ADMIN-PC3
+switchport mode access
+switchport access vlan 30
+spanning-tree portfast
+switchport port-security
+switchport port-security maximum 1
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+no shutdown
+exit
+interface FastEthernet0/4
 description IT-PC1
 switchport mode access
 switchport access vlan 40
@@ -65,7 +83,7 @@ switchport port-security mac-address sticky
 switchport port-security violation shutdown
 no shutdown
 exit
-interface FastEthernet0/4
+interface FastEthernet0/5
 description IT-PC2
 switchport mode access
 switchport access vlan 40
@@ -76,7 +94,18 @@ switchport port-security mac-address sticky
 switchport port-security violation shutdown
 no shutdown
 exit
-interface FastEthernet0/5
+interface FastEthernet0/6
+description IT-PC3
+switchport mode access
+switchport access vlan 40
+spanning-tree portfast
+switchport port-security
+switchport port-security maximum 1
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+no shutdown
+exit
+interface FastEthernet0/7
 description PHARMACY-PC1
 switchport mode access
 switchport access vlan 70
@@ -87,7 +116,7 @@ switchport port-security mac-address sticky
 switchport port-security violation shutdown
 no shutdown
 exit
-interface FastEthernet0/6
+interface FastEthernet0/8
 description PHARMACY-PC2
 switchport mode access
 switchport access vlan 70
@@ -98,10 +127,33 @@ switchport port-security mac-address sticky
 switchport port-security violation shutdown
 no shutdown
 exit
+interface FastEthernet0/9
+description PHARMACY-PC3
+switchport mode access
+switchport access vlan 70
+spanning-tree portfast
+switchport port-security
+switchport port-security maximum 1
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+no shutdown
+exit
+interface GigabitEthernet0/1
+description Trunk to R-HQ-2
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,50,70,80,100
+no shutdown
+exit
 interface GigabitEthernet0/2
 description Trunk to SW-HQ-1
 switchport mode trunk
-switchport trunk allowed vlan 10,20,30,40,70,100
+switchport trunk allowed vlan 10,20,30,40,50,70,80,100
+no shutdown
+exit
+interface FastEthernet0/24
+description Trunk to SW-HQ-3
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,50,70,80,100
 no shutdown
 exit
 interface Vlan40

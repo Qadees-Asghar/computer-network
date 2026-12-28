@@ -39,6 +39,24 @@ switchport port-security mac-address sticky
 switchport port-security violation shutdown
 no shutdown
 exit
+interface FastEthernet0/3
+description BRANCH-PC3
+switchport mode access
+switchport access vlan 60
+spanning-tree portfast
+switchport port-security
+switchport port-security maximum 1
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+no shutdown
+exit
+interface FastEthernet0/4
+description BRANCH-PRINTER
+switchport mode access
+switchport access vlan 60
+spanning-tree portfast
+no shutdown
+exit
 interface FastEthernet0/24
 description DHCP-SERVER
 switchport mode access
