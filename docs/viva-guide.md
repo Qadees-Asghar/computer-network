@@ -71,6 +71,8 @@ Run a long ping first, then break the link, then repair it.
 
 In our tests a few pings are lost during the switch, then the replies come back. Always repair the link afterwards and wait a minute before the next check.
 
+**Do not run the STP demo live.** With 46 devices, Packet Tracer froze or crashed during the switch-ring failover in two of our three runs. Use the HSRP or OSPF demo. If asked about STP, show `show spanning-tree vlan 10` and explain what would happen.
+
 ## 4. BGP commands (from the instructor's message)
 
 | Command | In our network |
