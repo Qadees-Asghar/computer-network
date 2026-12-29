@@ -6,8 +6,10 @@ from docx.shared import Cm, Pt, RGBColor
 
 from docx_helpers import HERE, code, doc, field, table
 
-SRC = HERE.parent / "docs" / "viva-guide.md"
-OUT = HERE.parent / "Project_GroupNN_Viva_Guide.docx"
+import sys
+SRC = HERE.parent / "docs" / (sys.argv[1] if len(sys.argv) > 1 else "viva-guide.md")
+OUT = HERE.parent / (sys.argv[2] if len(sys.argv) > 2 else "Project_GroupNN_Viva_Guide.docx")
+VIVA = SRC.name == "viva-guide.md"
 INLINE = re.compile(r"(\*\*.+?\*\*|`[^`]+`|\*[^*]+\*)")
 
 
@@ -65,7 +67,7 @@ while i < len(lines):
         else:
             h = doc.add_heading(m.group(2), level - 1)
             if level == 2 and i > 5:
-                h.paragraph_format.page_break_before = m.group(2).startswith(("3.", "6.", "7."))
+                h.paragraph_format.page_break_before = VIVA and m.group(2).startswith(("3.", "6.", "7."))
     elif re.match(r"^\d+\. ", s):
         p = runs(doc.add_paragraph(), s)          # typed numbers, so every list starts at 1
         p.paragraph_format.left_indent, p.paragraph_format.first_line_indent = Cm(0.7), Cm(-0.6)
@@ -81,10 +83,10 @@ while i < len(lines):
 
 f = doc.sections[0].footer.paragraphs[0]
 f.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-f.add_run("Healthcare Information Exchange System: viva guide   |   Page ")
+f.add_run(f"Healthcare Information Exchange System: {'viva guide' if VIVA else 'two-PC test guide'}   |   Page ")
 field(f, "PAGE", "1")
 for r in f.runs:
     r.font.size = Pt(9)
-doc.core_properties.title = "Healthcare Information Exchange System: viva guide"
+doc.core_properties.title = "Healthcare Information Exchange System: " + ("viva guide" if VIVA else "two-PC test guide")
 doc.save(OUT)
 print(OUT)

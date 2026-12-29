@@ -30,6 +30,7 @@ Create the test files with `python file-transfer/make_samples.py`. Commands, fir
 | `docs/address-plan.md` | VLSM, interface, VLAN, port and cabling tables |
 | `docs/deployment-note.md` | Where the application server sits (guideline 5.7) |
 | `docs/viva-guide.md` | Demo plan, live change steps and likely viva questions |
+| `docs/two-pc-test-guide.md` | Updating Python and testing the app on two PCs after downloading the ZIP (Word copy: `Two_PC_Test_Guide.docx`) |
 | `docs/topology.svg`, `.png` | Network diagram |
 | `tests/results-*.md` | Every test with the output copied from the devices |
 | `scripts/` | Python design, generator, builder and tester |
