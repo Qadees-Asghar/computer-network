@@ -1,0 +1,5 @@
+__pycache__/
+samples/
+server_files/
+downloads/
+transfers.csv
